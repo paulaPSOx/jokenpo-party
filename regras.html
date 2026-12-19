@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#173b75">
+  <meta name="description" content="Regras do Jokenpô Party! e um guia de como usar o site: modos de partida, dificuldade, atalhos, conquistas, personalização e o mascote Pip.">
+  <title>Regras e instruções — Jokenpô Party!</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Jokenpô Party!">
+  <meta property="og:title" content="Regras e instruções — Jokenpô Party!">
+  <meta property="og:description" content="Regras do Jokenpô Party! e guia de como usar o site: modos de partida, dificuldade, atalhos, conquistas e personalização.">
+  <meta property="og:image" content="./assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pip, o mascote do Jokenpô Party!, ao lado do título do jogo">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Depois de publicar no GitHub Pages, troque "./assets/og-image.png" pela URL completa da imagem (https://...) para a prévia funcionar no LinkedIn e no WhatsApp. -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./regras.js" defer></script>
+  <script src="./pip.js" defer></script>
+</head>
+<body class="rules-page">
+  <header class="topbar">
+    <div class="brand"><img class="brand__mascot" src="./assets/mascote-party.webp" alt=""/><span class="brand__wordmark"><span class="brand__title">JOKENPÔ <b>PARTY!</b></span><small>O DUELO MAIS DIVERTIDO</small></span></div>
+    <div class="top-actions"><nav class="header-social" aria-label="Navegação e redes sociais"><a href="./index.html">← Voltar ao jogo</a><a href="https://github.com/paulaPSOx" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Paula Oliveira">GitHub ↗</a><a href="https://www.linkedin.com/in/oliveiraspaula/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Paula Oliveira">LinkedIn ↗</a></nav></div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">★ MANUAL DA ARENA ★</span><h1>Regras e<br><span>instruções</span></h1><p>Tudo o que você precisa saber para jogar, ganhar conquistas e deixar o site do seu jeito.</p></div>
+      <div class="hero-mascot" id="pip"><button class="pip-handle" id="pip-handle" type="button" aria-label="Pip, o mascote do Jokenpô Party. Arraste para mover pelo site ou use as setas do teclado. A tecla Home ou o clique duplo devolvem o Pip ao lugar." title="Arraste o Pip!"><img src="./assets/mascote-party.webp" alt="" draggable="false"/></button><span class="mascot-caption" id="pip-caption" aria-live="polite">ARRASTE O PIP ✦</span></div>
+    </section>
+
+    <div class="rules-layout">
+      <nav class="side-card rules-toc" aria-label="Nesta página">
+        <h2>Nesta página</h2>
+        <ol>
+          <li><a href="#regras">Regras do jogo</a></li>
+          <li><a href="#como-jogar">Como jogar</a></li>
+          <li><a href="#modos">Modos e dificuldade</a></li>
+          <li><a href="#atalhos">Teclado e atalhos</a></li>
+          <li><a href="#progresso">Placar, estatísticas e conquistas</a></li>
+          <li><a href="#personalizar">Personalizar o site</a></li>
+          <li><a href="#pip">O mascote Pip</a></li>
+          <li><a href="#dados">Seus dados</a></li>
+          <li><a href="#duvidas">Dúvidas comuns</a></li>
+        </ol>
+      </nav>
+
+      <div class="rules-content">
+        <section class="panel rules-section" id="regras" aria-labelledby="t-regras">
+          <h2 id="t-regras">Regras do jogo</h2>
+          <p>Você e a CPU escolhem ao mesmo tempo entre <strong>pedra</strong>, <strong>papel</strong> ou <strong>tesoura</strong>. Quem escolher a carta mais forte ganha a rodada.</p>
+          <ul class="duel-list">
+            <li class="duel duel--rock"><span aria-hidden="true">✊</span><span class="duel-text"><strong>Pedra</strong> quebra <strong>tesoura</strong></span></li>
+            <li class="duel duel--paper"><span aria-hidden="true">✋</span><span class="duel-text"><strong>Papel</strong> cobre <strong>pedra</strong></span></li>
+            <li class="duel duel--scissors"><span aria-hidden="true">✌️</span><span class="duel-text"><strong>Tesoura</strong> corta <strong>papel</strong></span></li>
+          </ul>
+          <p>Se os dois escolherem a mesma carta, é <strong>empate</strong>: ninguém pontua e a partida segue para a próxima rodada.</p>
+        </section>
+
+        <section class="panel rules-section" id="como-jogar" aria-labelledby="t-jogar">
+          <h2 id="t-jogar">Como jogar</h2>
+          <ol class="steps">
+            <li><strong>Escolha o formato.</strong> No topo da mesa de jogo, selecione <em>Melhor de 5</em>, <em>Melhor de 3</em> ou <em>Livre</em>, e a dificuldade da CPU.</li>
+            <li><strong>Jogue uma carta.</strong> Clique em Pedra, Papel ou Tesoura, ou aperte <kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd> no teclado.</li>
+            <li><strong>Veja o resultado.</strong> As duas jogadas aparecem na arena, o placar muda e uma mensagem explica quem ganhou e por quê.</li>
+            <li><strong>Chegue ao fim da partida.</strong> Quando alguém atinge as vitórias necessárias, aparece a tela de fim de partida com o placar final.</li>
+            <li><strong>Jogue de novo.</strong> Use <em>Jogar de novo</em> na tela final ou o botão <em>Nova partida</em> a qualquer momento para zerar o placar.</li>
+          </ol>
+        </section>
+
+        <section class="panel rules-section" id="modos" aria-labelledby="t-modos">
+          <h2 id="t-modos">Modos de partida e dificuldade</h2>
+          <h3>Formato da partida</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Modo</th><th scope="col">Quem vence a partida</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Melhor de 5</th><td>O primeiro a chegar a 3 vitórias</td></tr>
+              <tr><th scope="row">Melhor de 3</th><td>O primeiro a chegar a 2 vitórias</td></tr>
+              <tr><th scope="row">Livre</th><td>Não termina sozinha: jogue quantas rodadas quiser e use <em>Nova partida</em> para recomeçar</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Trocar o formato no meio de uma partida começa uma partida nova.</p>
+          <h3>Dificuldade da CPU</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Nível</th><th scope="col">Como a CPU joga</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fácil</th><td>Escolhe sempre ao acaso</td></tr>
+              <tr><th scope="row">Normal</th><td>Tenta responder à carta que você mais usou nas últimas 10 rodadas, mas às vezes joga ao acaso</td></tr>
+              <tr><th scope="row">Difícil</th><td>Responde à carta que você mais usou nas últimas 10 rodadas quase sempre. Se você repete muito uma carta, ela percebe</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">A CPU nunca vê a sua jogada antes de escolher: ela só aprende com as rodadas anteriores. Nas primeiras jogadas ela ainda não tem o que analisar e joga ao acaso. Trocar a dificuldade vale na hora, sem reiniciar a partida.</p>
+        </section>
+
+        <section class="panel rules-section" id="atalhos" aria-labelledby="t-atalhos">
+          <h2 id="t-atalhos">Teclado e atalhos</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Tecla</th><th scope="col">O que faz</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><kbd>1</kbd></th><td>Joga <strong>pedra</strong></td></tr>
+              <tr><th scope="row"><kbd>2</kbd></th><td>Joga <strong>papel</strong></td></tr>
+              <tr><th scope="row"><kbd>3</kbd></th><td>Joga <strong>tesoura</strong></td></tr>
+              <tr><th scope="row"><kbd>Tab</kbd></th><td>Passa de um botão para o próximo; <kbd>Enter</kbd> ou <kbd>Espaço</kbd> ativam o botão em foco</td></tr>
+              <tr><th scope="row"><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></th><td>Movem o Pip quando ele está em foco (<kbd>Shift</kbd> move mais longe)</td></tr>
+              <tr><th scope="row"><kbd>Home</kbd></th><td>Devolve o Pip ao lugar de origem</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Os atalhos <kbd>1</kbd>, <kbd>2</kbd> e <kbd>3</kbd> não funcionam enquanto a tela de fim de partida está aberta ou quando você está usando uma caixa de seleção.</p>
+        </section>
+
+        <section class="panel rules-section" id="progresso" aria-labelledby="t-progresso">
+          <h2 id="t-progresso">Placar, estatísticas e conquistas</h2>
+          <p>Ao lado da mesa de jogo ficam três painéis (embaixo dela, no celular):</p>
+          <ul>
+            <li><strong>Estatísticas:</strong> vitórias, empates e derrotas de todas as suas partidas, a melhor sequência de vitórias e a sua carta favorita. A <em>taxa de vitória</em> é calculada só com vitórias e derrotas, sem contar empates. Um empate ou uma derrota zera a sequência atual.</li>
+            <li><strong>Histórico:</strong> as últimas 6 rodadas da partida em andamento, com a jogada de cada lado e o resultado.</li>
+            <li><strong>Conquistas:</strong> cinco desafios que você desbloqueia jogando.</li>
+          </ul>
+          <ul class="achievement-guide">
+            <li><span aria-hidden="true">🌟</span><div><strong>Primeira vitória</strong><small>Vença uma rodada</small></div></li>
+            <li><span aria-hidden="true">🔥</span><div><strong>Em chamas</strong><small>Consiga 3 vitórias seguidas</small></div></li>
+            <li><span aria-hidden="true">💎</span><div><strong>Dezena de ouro</strong><small>Some 10 vitórias</small></div></li>
+            <li><span aria-hidden="true">🎯</span><div><strong>Mão cheia</strong><small>Vença usando as 3 cartas</small></div></li>
+            <li><span aria-hidden="true">👑</span><div><strong>Lenda da arena</strong><small>Consiga 5 vitórias seguidas</small></div></li>
+          </ul>
+        </section>
+
+        <section class="panel rules-section" id="personalizar" aria-labelledby="t-personalizar">
+          <h2 id="t-personalizar">Personalizar o site</h2>
+          <p>Clique em <strong>🎨 Personalizar</strong> no topo do jogo para abrir o painel de aparência:</p>
+          <ul>
+            <li><strong>Temas prontos:</strong> Festa, Candy, Oceano, Lavanda e Noite.</li>
+            <li><strong>Cor do fundo</strong> e <strong>cor de destaque</strong>, escolhidas livremente.</li>
+            <li><strong>Imagem de fundo:</strong> envie um arquivo PNG, JPG ou WEBP de até 5 MB. O site reduz o tamanho da imagem para ela caber no seu navegador; se mesmo assim ficar grande demais, ele avisa e você escolhe outra.</li>
+            <li><strong>Restaurar aparência padrão:</strong> volta só o visual ao original, sem mexer no seu progresso.</li>
+            <li><strong>Apagar progresso e configurações:</strong> zera estatísticas, conquistas, personalizações e a posição do Pip. O site pede confirmação antes.</li>
+          </ul>
+          <p>O botão <strong>♫ Som</strong> liga e desliga os efeitos sonoros (seleção, resultado, fim de partida). Ele começa <strong>desligado</strong>.</p>
+        </section>
+
+        <section class="panel rules-section" id="pip" aria-labelledby="t-pip">
+          <h2 id="t-pip">O mascote Pip</h2>
+          <p>O Pip aparece no topo do jogo e também desta página de regras, e pode ser levado para onde você quiser.</p>
+          <ul>
+            <li><strong>Arrastar:</strong> segure o Pip com o mouse ou com o dedo e solte onde quiser. Perto da borda da tela, a página rola sozinha.</li>
+            <li><strong>Teclado:</strong> use <kbd>Tab</kbd> até o Pip e mova com as setas. <kbd>Home</kbd> o devolve ao lugar.</li>
+            <li><strong>Voltar ao lugar:</strong> dê um clique duplo nele.</li>
+            <li><strong>Conversar:</strong> um clique simples faz o Pip dizer uma frase.</li>
+          </ul>
+          <p class="note">O Pip lembra onde foi deixado em cada página, mesmo depois de você fechar o navegador. Em telas muito estreitas (até 340 px) ele fica escondido.</p>
+        </section>
+
+        <section class="panel rules-section" id="dados" aria-labelledby="t-dados">
+          <h2 id="t-dados">Seus dados</h2>
+          <p>O Jokenpô Party! não tem conta nem servidor. Estatísticas, conquistas, preferências, imagem de fundo e posição do Pip ficam guardadas apenas <strong>neste navegador</strong>, no seu próprio aparelho, e nada é enviado para a internet.</p>
+          <p>Por isso o progresso não aparece em outro computador ou celular, e limpar os dados do site no navegador também apaga o progresso do jogo.</p>
+        </section>
+
+        <section class="panel rules-section" id="duvidas" aria-labelledby="t-duvidas">
+          <h2 id="t-duvidas">Dúvidas comuns</h2>
+          <details><summary>O som não toca. O que fazer?</summary><p>Confira se o botão <strong>♫ Som</strong> no topo está ligado (ele começa desligado). Verifique também o volume do aparelho e se ele não está no modo silencioso.</p></details>
+          <details><summary>Por que meus empates não entram na taxa de vitória?</summary><p>Porque o empate não é vitória nem derrota. A taxa mostra quanto você ganha nas rodadas que tiveram um vencedor.</p></details>
+          <details><summary>Perdi meu progresso. Dá para recuperar?</summary><p>O progresso fica salvo no navegador. Ele some se você apagar os dados do site, usar uma janela anônima, trocar de navegador ou de aparelho, ou usar o botão <em>Apagar progresso e configurações</em>.</p></details>
+          <details><summary>As cartas não respondem depois que a partida acaba.</summary><p>Quando a partida termina, as cartas ficam bloqueadas até você começar outra. Clique em <em>Nova partida</em>.</p></details>
+          <details><summary>A CPU parece adivinhar minhas jogadas. Ela trapaceia?</summary><p>Não. Ela só observa as cartas que você já jogou e tenta responder ao seu padrão. Para surpreendê-la, varie as jogadas ou diminua a dificuldade.</p></details>
+        </section>
+
+        <a class="primary-button rules-cta" href="./index.html">JOGAR AGORA <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <footer class="footer"><span>JOKENPÔ PARTY! <i>•</i> FEITO PARA SE DIVERTIR</span><span>ESCOLHA. JOGUE. REPITA. <b>★</b></span></footer>
+  </main>
+</body>
+</html>

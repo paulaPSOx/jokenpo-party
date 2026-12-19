@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#173b75">
+  <meta name="description" content="Jokenpô Party! Um duelo divertido de pedra, papel e tesoura.">
+  <title>Jokenpô Party! — Escolha sua jogada</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Jokenpô Party!">
+  <meta property="og:title" content="Jokenpô Party! — Pedra, papel e tesoura contra a CPU">
+  <meta property="og:description" content="Duelo de pedra, papel e tesoura com placar, conquistas, três dificuldades e o mascote Pip. Feito em HTML, CSS e JavaScript puro.">
+  <meta property="og:image" content="./assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pip, o mascote do Jokenpô Party!, ao lado do título do jogo">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Depois de publicar no GitHub Pages, troque "./assets/og-image.png" pela URL completa da imagem (https://...) para a prévia funcionar no LinkedIn e no WhatsApp. -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scripts.js" defer></script>
+  <script src="./pip.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Jokenpô Party, início"><img class="brand__mascot" src="./assets/mascote-party.webp" alt=""/><span class="brand__wordmark"><span class="brand__title">JOKENPÔ <b>PARTY!</b></span><small>O DUELO MAIS DIVERTIDO</small></span></a>
+    <div class="top-actions"><nav class="header-social" aria-label="Redes sociais da criadora"><a href="https://github.com/paulaPSOx" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Paula Oliveira">GitHub ↗</a><a href="https://www.linkedin.com/in/oliveiraspaula/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Paula Oliveira">LinkedIn ↗</a></nav><span class="online"><i></i> ARENA ABERTA</span>
+      <details class="background-menu" id="background-menu"><summary aria-label="Personalizar fundo">🎨 <span>Personalizar</span></summary>
+        <div class="background-panel"><strong>Seu cantinho, suas cores!</strong><p>Escolha um tema ou personalize o fundo.</p>
+          <div class="theme-swatches" role="group" aria-label="Temas de fundo">
+            <button type="button" data-theme="party" aria-label="Tema festa" title="Festa"></button><button type="button" data-theme="candy" aria-label="Tema candy" title="Candy"></button><button type="button" data-theme="ocean" aria-label="Tema oceano" title="Oceano"></button><button type="button" data-theme="lavender" aria-label="Tema lavanda" title="Lavanda"></button><button type="button" data-theme="night" aria-label="Tema noite" title="Noite"></button>
+          </div>
+          <label class="custom-color" for="background-color">Cor do fundo <input id="background-color" type="color" value="#f5c94b"></label><label class="custom-color" for="accent-color">Cor de destaque <input id="accent-color" type="color" value="#e74747"></label>
+          <label class="upload-background" for="background-upload">＋ Enviar imagem de fundo<input id="background-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button class="clear-background" id="clear-background" type="button">Restaurar aparência padrão</button><button class="clear-progress" id="clear-progress" type="button">Apagar progresso e configurações</button>
+        </div>
+      </details>
+      <button class="sound-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar sons">♫ <span>Som desligado</span></button></div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero"><div class="hero-copy"><span class="eyebrow">★ PREPARE-SE PARA O DUELO ★</span><h1>Pedra, papel<br>ou <span>tesoura?</span></h1><p>Escolha sua carta, desafie a CPU e mostre quem manda na arena!</p></div><div class="hero-mascot" id="pip"><button class="pip-handle" id="pip-handle" type="button" aria-label="Pip, o mascote do Jokenpô Party. Arraste para mover pelo site ou use as setas do teclado. A tecla Home ou o clique duplo devolvem o Pip ao lugar." title="Arraste o Pip!"><img src="./assets/mascote-party.webp" alt="" draggable="false"/></button><span class="mascot-caption" id="pip-caption" aria-live="polite">OI! ARRASTE O PIP ✦</span></div></section>
+
+    <section class="game-grid" aria-label="Jogo Jokenpô">
+      <section class="board panel">
+        <div class="board-heading"><div><span class="eyebrow eyebrow--dark">🎲 MESA DE JOGO</span><h2>Você <em>VS</em> CPU</h2></div><div class="settings"><label for="match-mode">PARTIDA<select id="match-mode"><option value="5">Melhor de 5</option><option value="3">Melhor de 3</option><option value="0">Livre</option></select></label><label for="difficulty">CPU<select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></label></div></div>
+
+        <div class="scoreboard"><div class="score score--player"><span>JOGADOR</span><strong id="player-score">0</strong><small>VOCÊ</small></div><div class="score-middle"><b>:</b><span id="round-count">RODADA 01</span></div><div class="score score--cpu"><span>COMPUTADOR</span><strong id="machine-score">0</strong><small>CPU</small></div></div>
+
+        <div class="arena" aria-label="Resultado da rodada"><div class="fighter fighter--player"><div class="avatar avatar--player"><img src="./assets/mascote-party.webp" alt="Mascote Pip"/></div><span class="fighter-name">VOCÊ</span><div class="hand" id="player-hand" aria-label="Sua jogada">?</div><span class="choice-label" id="player-choice">SUA CARTA</span></div><div class="versus-burst" aria-hidden="true">VS!</div><div class="fighter fighter--cpu"><div class="avatar avatar--cpu" aria-hidden="true">🤖</div><span class="fighter-name">CPU</span><div class="hand" id="machine-hand" aria-label="Jogada da CPU">?</div><span class="choice-label" id="machine-choice">CARTA DA CPU</span></div></div>
+
+        <div class="round-message" id="round-message" role="status" aria-live="polite"><span class="message-icon" aria-hidden="true">✨</span><div><strong>É sua vez!</strong><small>Escolha uma carta para começar a partida.</small></div></div>
+
+        <div class="choose-area"><div class="choose-heading"><h3>ESCOLHA SUA JOGADA</h3><span>Use as cartas ou aperte 1, 2 ou 3</span></div><div class="cards" role="group" aria-label="Escolha pedra, papel ou tesoura"><button class="play-card card--rock" type="button" data-choice="rock" aria-label="Jogar pedra, tecla 1"><span class="card-key">1</span><span class="card-art" aria-hidden="true">✊</span><strong>PEDRA</strong><small>QUEBRA A TESOURA</small></button><button class="play-card card--paper" type="button" data-choice="paper" aria-label="Jogar papel, tecla 2"><span class="card-key">2</span><span class="card-art" aria-hidden="true">✋</span><strong>PAPEL</strong><small>COBRE A PEDRA</small></button><button class="play-card card--scissors" type="button" data-choice="scissors" aria-label="Jogar tesoura, tecla 3"><span class="card-key">3</span><span class="card-art" aria-hidden="true">✌️</span><strong>TESOURA</strong><small>CORTA O PAPEL</small></button></div></div>
+        <div class="board-footer"><span>★ BOA SORTE E BOM JOGO!</span><button class="reset-button" id="reset-game" type="button">↻ Nova partida</button></div>
+      </section>
+
+      <aside class="sidebar" aria-label="Seu progresso"><section class="side-card stats-card"><div class="side-title"><div><span class="eyebrow eyebrow--dark">📊 SEU DESEMPENHO</span><h2>Estatísticas</h2></div><span class="side-emoji">🏆</span></div><div class="win-rate"><strong id="win-rate">0%</strong><span>taxa de vitória · sem empates</span></div><div class="progress-track"><span id="rate-fill"></span></div><div class="stats-list"><div class="stat stat--wins"><b id="wins-total">0</b><span>Vitórias</span></div><div class="stat stat--draws"><b id="draws-total">0</b><span>Empates</span></div><div class="stat stat--losses"><b id="losses-total">0</b><span>Derrotas</span></div></div><div class="streak-line">🔥 Melhor sequência: <strong id="best-streak">0</strong></div><div class="most-played">Sua carta favorita: <strong id="favorite-choice">—</strong></div></section>
+
+      <section class="side-card history-card"><div class="side-title"><div><span class="eyebrow eyebrow--dark">🃏 ÚLTIMAS RODADAS</span><h2>Histórico</h2></div><span class="history-counter" id="history-count">0/6</span></div><ol class="history-list" id="history-list"><li class="history-empty">Suas jogadas aparecerão aqui.</li></ol></section>
+
+      <section class="side-card achievements-card"><div class="side-title"><div><span class="eyebrow eyebrow--dark">🎖️ DESAFIOS</span><h2>Conquistas</h2></div><span class="achievement-count" id="achievement-count">0/5</span></div><ul class="achievement-list" id="achievement-list"><li class="achievement"><span>🌟</span><div><strong>Primeira vitória</strong><small>Vença uma rodada</small></div><i>🔒</i></li><li class="achievement"><span>🔥</span><div><strong>Em chamas</strong><small>Consiga 3 vitórias seguidas</small></div><i>🔒</i></li><li class="achievement"><span>💎</span><div><strong>Dezena de ouro</strong><small>Some 10 vitórias</small></div><i>🔒</i></li><li class="achievement"><span>🎯</span><div><strong>Mão cheia</strong><small>Vença usando as 3 cartas</small></div><i>🔒</i></li><li class="achievement"><span>👑</span><div><strong>Lenda da arena</strong><small>Consiga 5 vitórias seguidas</small></div><i>🔒</i></li></ul></section></aside>
+    </section>
+    <footer class="footer"><span>JOKENPÔ PARTY! <i>•</i> FEITO PARA SE DIVERTIR</span><span>ESCOLHA. JOGUE. REPITA. <b>★</b></span></footer>
+  </main>
+
+  <a class="help-fab" id="help-fab" href="./regras.html" aria-label="Regras e instruções do jogo" title="Regras e instruções"><span class="help-fab__label" aria-hidden="true">Regras</span><span class="help-fab__icon" aria-hidden="true">?</span></a>
+  <dialog class="result-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <div class="result-trophy" aria-hidden="true">🗑️</div>
+    <h2 id="confirm-title">Apagar tudo?</h2>
+    <p id="confirm-description">Isso zera estatísticas, conquistas, histórico da partida e todas as personalizações salvas neste navegador. Não dá para desfazer.</p>
+    <form method="dialog" class="dialog-actions"><button class="secondary-button" value="cancel" autofocus>Cancelar</button><button class="primary-button danger-button" value="confirm">Apagar tudo</button></form>
+  </dialog>
+  <dialog class="result-dialog" id="end-dialog" aria-labelledby="end-title"><div class="result-confetti" aria-hidden="true">✦　★　✦</div><div class="result-trophy" id="end-symbol" aria-hidden="true">🏆</div><p class="eyebrow eyebrow--dark">FIM DE PARTIDA</p><h2 id="end-title">Você é o campeão!</h2><p id="end-description">Mandou muito bem na arena!</p><div class="final-score"><span>VOCÊ <b id="final-player-score">0</b></span><i>:</i><span>CPU <b id="final-machine-score">0</b></span></div><button class="primary-button" id="play-again" type="button">JOGAR DE NOVO <span>↗</span></button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
